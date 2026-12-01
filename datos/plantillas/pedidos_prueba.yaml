@@ -1,0 +1,52 @@
+# Plantilla de ejemplo: pedidos de una tienda online.
+# Cada campo puede usar los campos definidos ANTES que él.
+nombre: Pedidos de prueba          # nombre visible en el generador
+unidad: pedido                     # cómo se llama cada registro
+version: 1                         # súbela cuando cambies reglas o rangos
+
+campos:
+  # Identificadores únicos: prefijo + número con ceros a la izquierda (PED-000001…)
+  id:
+    etiqueta: Nº de pedido
+    tipo: secuencia
+    prefijo: PED-
+    ancho: 6
+
+  # Identidades verosímiles en español (Faker es_ES)
+  cliente: {etiqueta: Cliente, tipo: persona}
+  nif: {etiqueta: NIF, tipo: nif, clase: dni}          # letra de control válida
+  direccion: {etiqueta: Dirección de envío, tipo: direccion}
+
+  # Fechas en un rango y fechas relativas a otra
+  fecha: {etiqueta: Fecha, tipo: fecha, desde: '2025-01-01', hasta: '2025-12-31'}
+  entrega: {etiqueta: Entrega prevista, tipo: dias_despues, base: fecha, dias: 3}
+
+  # Categorías con su frecuencia (los pesos no tienen que sumar 1)
+  canal:
+    etiqueta: Canal
+    tipo: opcion
+    valores: [web, app, teléfono]
+    pesos: [6, 3, 1]
+
+  # Enteros en un rango. Los importes van SIEMPRE en céntimos (moneda: true).
+  unidades: {etiqueta: Unidades, tipo: entero, min: 1, max: 10}
+  precio_centimos:
+    etiqueta: Precio unitario
+    tipo: entero
+    min: 199
+    max: 25000
+    distribucion: {tipo: lognormal, mediana: 1500, sigma: 0.8}   # muchos baratos, pocos caros
+    moneda: true
+
+  # Campos calculados a partir de otros
+  base_centimos: {etiqueta: Base, tipo: producto, campos: [unidades, precio_centimos], moneda: true}
+  iva_pct: {etiqueta: IVA (%), tipo: opcion, valores: [21, 10], pesos: [9, 1]}
+  iva_centimos: {etiqueta: IVA, tipo: porcentaje, base: base_centimos, tasa: iva_pct, moneda: true}
+  total_centimos: {etiqueta: Total, tipo: suma, campos: [base_centimos, iva_centimos], moneda: true}
+  total_letras: {etiqueta: Total en letras, tipo: importe_letras, base: total_centimos}
+
+# Reglas de negocio: se comprueban en TODAS las filas generadas (sintaxis de pandas).
+# Si alguna fila no las cumple, la plantilla se rechaza al cargarla.
+reglas:
+  - "entrega > fecha"
+  - "total_centimos >= base_centimos"

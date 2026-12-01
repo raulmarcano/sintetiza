@@ -1,0 +1,13 @@
+{
+  "anotado_por": "PENDIENTE: QA debe anotar y firmar esta referencia",
+  "valores": {
+    "numero": "A-2025/0105",
+    "fecha": "2025-07-25",
+    "cliente": "Catalina Ferrer Ugarte",
+    "cliente_nif": "15543876Q",
+    "cliente_direccion": "Plaza Mayor, 2, 12001 Castellón de la Plana",
+    "base_centimos": 262162,
+    "total_centimos": 293477
+  },
+  "lineas": 9
+}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}Trabajos · AXActitud{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <div><div class="kicker">Volumen 1M · 100M+</div><h1>Trabajos en segundo plano</h1>
+  <p>Un proceso local genera el lote por particiones de 10.000 registros, publica cada parte con su recuento y checksum, y se puede reanudar sin pérdidas ni duplicados.</p></div>
+</div>
+<div class="paneles">
+  <section class="panel fijo">
+    <h2>Nuevo trabajo</h2>
+    {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    <form class="pila" method="post" action="/trabajos">
+      <label for="plantilla">Plantilla</label>
+      <select id="plantilla" name="plantilla">{% for k, item in catalogo.items() %}<option value="{{ k }}" {% if k == previo.plantilla %}selected{% endif %}>{{ item.nombre }}</option>{% endfor %}</select>
+      <label for="formato">Formato</label>
+      <select id="formato" name="formato">{% for k, fs in formatos.items() %}{% for f, n in fs.items() %}<option value="{{ f }}" data-plantilla="{{ k }}" {% if k == previo.plantilla and f == previo.formato %}selected{% endif %}>{{ n }}</option>{% endfor %}{% endfor %}</select>
+      <label for="cantidad">Número de registros</label>
+      <input id="cantidad" name="cantidad" type="number" min="1" value="{{ previo.cantidad }}" required>
+      <div class="atajos" aria-label="Volúmenes habituales">
+        {% for n, t in [(10000, '10K'), (100000, '100K'), (1000000, '1M'), (10000000, '10M')] %}<button type="button" class="secundario" data-cantidad="{{ n }}">{{ t }}</button>{% endfor %}
+      </div>
+      <label for="semilla">Semilla</label>
+      <input id="semilla" name="semilla" type="number" min="0" value="{{ previo.semilla }}" required>
+      <label for="trabajadores">Procesos trabajadores</label>
+      <input id="trabajadores" name="trabajadores" type="number" min="1" max="32" value="{{ previo.trabajadores }}">
+      <small>Este equipo tiene {{ nucleos }} núcleos. El número de procesos cambia la velocidad, no los datos.</small>
+      <button type="submit" class="separado">Lanzar trabajo</button>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="encabezado-resultado"><h2>Trabajos recientes</h2><span class="chip">{{ trabajos|length }}</span></div>
+    <div class="tabla separado"><table>
+      <thead><tr><th>ID</th><th>Plantilla</th><th>Registros</th><th>Formato</th><th>Progreso</th><th>Estado</th></tr></thead>
+      <tbody>{% for t in trabajos %}<tr>
+        <td><a href="/trabajos/{{ t.id }}">{{ t.id }}</a></td><td>{{ catalogo[t.plantilla].nombre if t.plantilla in catalogo else t.plantilla }}</td>
+        <td>{{ t.cantidad|numero_es }}</td><td>{{ t.formato }}</td>
+        <td><progress class="progreso-mini" max="1" value="{{ t.progreso }}"></progress> {{ (t.progreso * 100)|round|int }} %</td>
+        <td><span class="estado {{ t.estado }}">{{ t.estado|replace('_', ' ') }}</span></td></tr>
+      {% else %}<tr class="vacia"><td colspan="6">Todavía no hay trabajos. Lanza el primero desde el formulario.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+</div>
+<script>
+// El selector de formato solo muestra los de la plantilla elegida.
+const sp = document.getElementById('plantilla'), sf = document.getElementById('formato');
+function filtrar() {
+  let primero = null;
+  for (const o of sf.options) { o.hidden = o.dataset.plantilla !== sp.value; if (!o.hidden && !primero) primero = o; }
+  if (!sf.selectedOptions[0] || sf.selectedOptions[0].hidden) primero.selected = true;
+}
+sp.addEventListener('change', filtrar); filtrar();
+document.querySelectorAll('[data-cantidad]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('cantidad').value = b.dataset.cantidad;
+}));
+</script>
+{% endblock %}

@@ -1,0 +1,40 @@
+nombre: Contratos
+unidad: contrato
+version: 2
+documento: contrato.html
+pdf: {estrategia: remaquetacion, maquetador: contrato}
+campos:
+  referencia: {etiqueta: Referencia, tipo: secuencia, prefijo: CT-, ancho: 7}
+  arrendador_genero: {etiqueta: Género arrendador, tipo: genero}
+  arrendador_tratamiento: {etiqueta: Tratamiento arrendador, tipo: tratamiento, genero: arrendador_genero}
+  arrendador: {etiqueta: Arrendador, tipo: persona, genero: arrendador_genero}
+  arrendador_dni: {etiqueta: DNI arrendador, tipo: nif, clase: dni}
+  arrendatario_genero: {etiqueta: Género arrendatario, tipo: genero}
+  arrendatario_tratamiento: {etiqueta: Tratamiento arrendatario, tipo: tratamiento, genero: arrendatario_genero}
+  arrendatario: {etiqueta: Arrendatario, tipo: persona, genero: arrendatario_genero}
+  arrendatario_dni: {etiqueta: DNI arrendatario, tipo: nif, clase: dni}
+  inmueble: {etiqueta: Inmueble, tipo: direccion}
+  firma: {etiqueta: Firma, tipo: fecha, desde: '2025-01-01', hasta: '2025-12-31'}
+  firma_larga: {etiqueta: Firma (texto), tipo: fecha_larga, base: firma}
+  inicio: {etiqueta: Inicio, tipo: dias_despues, base: firma, dias: 15}
+  inicio_largo: {etiqueta: Inicio (texto), tipo: fecha_larga, base: inicio}
+  duracion_meses: {etiqueta: Duración (meses), tipo: opcion, valores: [12, 24, 36, 60]}
+  fin: {etiqueta: Fin, tipo: meses_despues, base: inicio, meses: duracion_meses}
+  fin_largo: {etiqueta: Fin (texto), tipo: fecha_larga, base: fin}
+  renta_mensual_centimos:
+    etiqueta: Renta mensual
+    tipo: entero
+    min: 40000
+    max: 350000
+    distribucion: {tipo: lognormal, mediana: 95000, sigma: 0.45}
+    moneda: true
+  renta_mensual_letras: {etiqueta: Renta mensual (letras), tipo: importe_letras, base: renta_mensual_centimos}
+  mensualidades: {etiqueta: Mensualidades por año, tipo: constante, valor: 12}
+  renta_anual_centimos: {etiqueta: Renta anual, tipo: producto, campos: [renta_mensual_centimos, mensualidades], moneda: true}
+  renta_anual_letras: {etiqueta: Renta anual (letras), tipo: importe_letras, base: renta_anual_centimos}
+  meses_fianza: {etiqueta: Meses de fianza, tipo: constante, valor: 1}
+  fianza_centimos: {etiqueta: Fianza, tipo: producto, campos: [renta_mensual_centimos, meses_fianza], moneda: true}
+  fianza_letras: {etiqueta: Fianza (letras), tipo: importe_letras, base: fianza_centimos}
+reglas:
+  - "fin > inicio"
+  - "renta_anual_centimos == renta_mensual_centimos * mensualidades"

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00008F">
+  <title>{% block titulo %}Generador · AXActitud{% endblock %}</title>
+  <style>{% include "documentos/estilo.css" %}</style>
+  <link rel="stylesheet" href="{{ url_for('static', path='estilo.css') }}">
+  {% block cabeza %}{% endblock %}
+</head>
+<body>
+  <header class="barra"><div class="envoltura marca"><span class="simbolo" aria-hidden="true">▧</span> AXActitud <span class="separador">/</span><span class="producto">Datos sintéticos</span>
+    <nav class="menu" aria-label="Secciones">
+      <a href="/" {% if seccion == 'generador' %}aria-current="page"{% endif %}>Generador</a>
+      <a href="/trabajos" {% if seccion == 'trabajos' %}aria-current="page"{% endif %}>Trabajos</a>
+      <a href="/alta" {% if seccion == 'alta' %}aria-current="page"{% endif %}>Alta</a>
+      <a href="/ayuda/plantillas" {% if seccion == 'ayuda' %}aria-current="page"{% endif %}>Cómo crear una plantilla</a>
+    </nav></div></header>
+  <main class="envoltura">{% block contenido %}{% endblock %}</main>
+</body>
+</html>

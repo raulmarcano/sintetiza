@@ -1,0 +1,40 @@
+nombre: Facturas
+unidad: factura
+version: 2
+documento: factura.html
+pdf: {estrategia: remaquetacion, maquetador: factura}
+# El redondeo pertenece a la versión de plantilla: cuota de IVA redondeada por línea
+# con ROUND_HALF_UP; el descuento de línea se aplica antes de impuestos.
+calculo: {redondeo: por_linea, modo: ROUND_HALF_UP}
+campos:
+  numero: {etiqueta: Nº de factura, tipo: secuencia, prefijo: F-, ancho: 7}
+  emisor: {etiqueta: Emisor, tipo: opcion, valores: [Aliso Suministros SL, Taller Bruma SL, Servicios Junco SL]}
+  emisor_nif:
+    etiqueta: NIF emisor
+    tipo: mapa
+    base: emisor
+    valores: {Aliso Suministros SL: B12345674, Taller Bruma SL: B87654321, Servicios Junco SL: B11223344}
+  cliente: {etiqueta: Cliente, tipo: persona}
+  cliente_nif: {etiqueta: NIF cliente, tipo: nif, clase: dni}
+  cliente_direccion: {etiqueta: Dirección cliente, tipo: direccion}
+  fecha: {etiqueta: Fecha, tipo: fecha, desde: '2025-01-01', hasta: '2025-12-31'}
+  vencimiento: {etiqueta: Vencimiento, tipo: dias_despues, base: fecha, dias: 30}
+  moneda: {etiqueta: Moneda, tipo: constante, valor: EUR}
+  lineas:
+    etiqueta: Líneas
+    tipo: lineas
+    min: 1
+    max: 60
+    conceptos: [Material de oficina, Servicio técnico, Suministros de taller, Transporte, Mantenimiento preventivo, Licencia anual de software, Revisión de equipos]
+    cantidad: {min: 1, max: 12}
+    precio: {min: 50, max: 90000}
+    distribucion_precio: {tipo: lognormal, mediana: 2500, sigma: 1.0}
+    iva: {etiqueta: IVA, tipo: opcion, valores: [21, 10, 4], pesos: [0.8, 0.15, 0.05]}
+    descuento: {etiqueta: Descuento, tipo: opcion, valores: [0, 5, 10], pesos: [0.8, 0.15, 0.05]}
+  base_centimos: {etiqueta: Base imponible, tipo: total_lineas, lineas: lineas, concepto: base, moneda: true}
+  iva_centimos: {etiqueta: IVA, tipo: total_lineas, lineas: lineas, concepto: iva, moneda: true}
+  total_centimos: {etiqueta: Total factura, tipo: total_lineas, lineas: lineas, concepto: total, moneda: true}
+  desglose_iva: {etiqueta: Desglose de IVA, tipo: desglose_iva, lineas: lineas}
+reglas:
+  - "total_centimos >= base_centimos"
+  - "vencimiento > fecha"

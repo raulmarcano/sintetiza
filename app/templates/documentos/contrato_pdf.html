@@ -1,0 +1,45 @@
+{#- Contrato remaquetado con HTML/CSS (pymupdf.Story; WeasyPrint si se habilita).
+    La forma de tratamiento y el género gramatical son atributos explícitos de cada parte. -#}
+{%- set dor = r.arrendador_genero -%}{%- set tario = r.arrendatario_genero -%}
+<h1>CONTRATO DE ARRENDAMIENTO DE VIVIENDA</h1>
+<p class="centro">Referencia {{ r.referencia }} · Firmado el {{ r.firma_larga }}</p>
+
+<h2>REUNIDOS</h2>
+<p>De una parte, {{ r.arrendador_tratamiento }} {{ r.arrendador }}, mayor de edad, con DNI {{ r.arrendador_dni }}, que interviene en su propio nombre y derecho, en adelante {{ rol('arrendador', dor) }}.</p>
+<p>De otra parte, {{ r.arrendatario_tratamiento }} {{ r.arrendatario }}, mayor de edad, con DNI {{ r.arrendatario_dni }}, que interviene en su propio nombre y derecho, en adelante {{ rol('arrendatario', tario) }}.</p>
+<p>Ambas partes se reconocen capacidad legal suficiente para otorgar el presente contrato y, a tal efecto,</p>
+
+<h2>EXPONEN</h2>
+<p>{{ rol('arrendador', dor, true) }} es titular de la vivienda situada en {{ r.inmueble }}, que se encuentra en condiciones de habitabilidad y que desea ceder en arrendamiento. {{ rol('arrendatario', tario, true) }} está interesado en arrendarla para destinarla a su vivienda habitual. En consecuencia, las partes acuerdan las siguientes</p>
+
+<h2>CLÁUSULAS</h2>
+<p><b>Primera. Objeto.</b> {{ rol('arrendador', dor, true) }} arrienda a {{ rol('arrendatario', tario) }}, que acepta, la vivienda descrita en el expositivo, con las instalaciones y el inventario que constan en el Anexo I.</p>
+<p><b>Segunda. Duración.</b> El contrato tendrá una duración de {{ r.duracion_meses }} meses, desde el {{ r.inicio_largo }} hasta el {{ r.fin_largo }}. Llegada la fecha de vencimiento, el contrato podrá prorrogarse en los términos que establezca la normativa aplicable.</p>
+<p><b>Tercera. Renta.</b> La renta mensual es de {{ r.renta_mensual_centimos|euros }} ({{ r.renta_mensual_letras }}), pagadera por meses anticipados dentro de los siete primeros días de cada mes. La renta anual asciende a {{ r.renta_anual_centimos|euros }} ({{ r.renta_anual_letras }}), resultado de {{ r.mensualidades }} mensualidades.</p>
+<p><b>Cuarta. Fianza.</b> En este acto {{ rol('arrendatario', tario) }} entrega a {{ rol('arrendador', dor) }} la cantidad de {{ r.fianza_centimos|euros }} ({{ r.fianza_letras }}) en concepto de fianza, equivalente a {{ r.meses_fianza }} mensualidad de renta.</p>
+<p><b>Quinta. Gastos y suministros.</b> Los gastos de suministros individualizados por contador serán por cuenta de {{ rol('arrendatario', tario) }}. Los gastos generales del inmueble y el impuesto sobre bienes inmuebles serán por cuenta de {{ rol('arrendador', dor) }}, salvo pacto expreso en contrario recogido por escrito.</p>
+<p><b>Sexta. Conservación.</b> {{ rol('arrendatario', tario, true) }} se obliga a conservar la vivienda con la diligencia debida y a comunicar sin demora cualquier daño. Las pequeñas reparaciones derivadas del desgaste por el uso ordinario serán de su cargo. Las reparaciones necesarias para conservar la vivienda en condiciones de habitabilidad corresponden a {{ rol('arrendador', dor) }}.</p>
+<p><b>Séptima. Obras.</b> {{ rol('arrendatario', tario, true) }} no podrá realizar obras que modifiquen la configuración de la vivienda sin el consentimiento previo y por escrito de {{ rol('arrendador', dor) }}.</p>
+<p><b>Octava. Notificaciones.</b> Las partes designan como domicilio a efectos de notificaciones el que figura en el encabezamiento y, para {{ rol('arrendatario', tario) }}, la propia vivienda arrendada.</p>
+<p><b>Novena. Datos de prueba.</b> Este contrato es un documento sintético generado para pruebas. Las identidades, direcciones e importes son ficticios y no producen efecto jurídico alguno.</p>
+<p>Y en prueba de conformidad, las partes firman el presente contrato por duplicado el {{ r.firma_larga }}.</p>
+<table><tr><th>{{ rol('arrendador', dor, true) }}</th><th>{{ rol('arrendatario', tario, true) }}</th></tr>
+<tr><td>{{ r.arrendador_tratamiento|capitalize }} {{ r.arrendador }}<br>DNI {{ r.arrendador_dni }}</td>
+<td>{{ r.arrendatario_tratamiento|capitalize }} {{ r.arrendatario }}<br>DNI {{ r.arrendatario_dni }}</td></tr></table>
+
+<div class="anexo">
+<h2>ANEXO I · IDENTIFICACIÓN DE LAS PARTES E INVENTARIO</h2>
+<p>Anexo al contrato {{ r.referencia }}, firmado el {{ r.firma_larga }}.</p>
+<table>
+<tr><th>Parte</th><th>Nombre</th><th>DNI</th></tr>
+<tr><td>{{ rol('arrendador', dor, true) }}</td><td>{{ r.arrendador }}</td><td>{{ r.arrendador_dni }}</td></tr>
+<tr><td>{{ rol('arrendatario', tario, true) }}</td><td>{{ r.arrendatario }}</td><td>{{ r.arrendatario_dni }}</td></tr>
+</table>
+<p>Vivienda: {{ r.inmueble }}. Periodo: del {{ r.inicio_largo }} al {{ r.fin_largo }}. Renta mensual: {{ r.renta_mensual_centimos|euros }}.</p>
+<table>
+<tr><th>Elemento</th><th>Estado</th></tr>
+<tr><td>Cocina equipada (placa, horno y frigorífico)</td><td>Correcto</td></tr>
+<tr><td>Calentador de agua</td><td>Correcto</td></tr>
+<tr><td>Juego de llaves (3 unidades)</td><td>Entregado</td></tr>
+</table>
+</div>

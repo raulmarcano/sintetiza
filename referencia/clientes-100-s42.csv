@@ -1,0 +1,101 @@
+id,nombre,direccion,poliza
+CLI-00000001,Marina Mora Rivas,"Calle de las Moreras, 58",POL-000000001
+CLI-00000002,Nora Rivas Luna,"Calle del Olivar, 23",POL-000000002
+CLI-00000003,Mauro Pardo Soler,"Calle de las Moreras, 60",POL-000000003
+CLI-00000004,Clara Roca Vega,"Calle del Olivar, 108",POL-000000004
+CLI-00000005,Leo Pardo Prado,"Calle del Aliso, 41",POL-000000005
+CLI-00000006,Elena Pardo Prado,"Calle de las Moreras, 87",POL-000000006
+CLI-00000007,Inés Mora Mora,"Calle de la Loma, 155",POL-000000007
+CLI-00000008,Bruno León Luna,"Calle del Olivar, 32",POL-000000008
+CLI-00000009,Diana Abad Vega,"Calle del Olivar, 93",POL-000000009
+CLI-00000010,Mauro Oliva Mora,"Calle de las Moreras, 75",POL-000000010
+CLI-00000011,Inés León León,"Calle de la Fuente, 72",POL-000000011
+CLI-00000012,Irene Roca Abad,"Calle de la Loma, 91",POL-000000012
+CLI-00000013,Leo Luna Luna,"Calle del Aliso, 156",POL-000000013
+CLI-00000014,Marina Oliva Luna,"Calle de las Moreras, 119",POL-000000014
+CLI-00000015,Hugo Prado Ríos,"Calle del Olivar, 57",POL-000000015
+CLI-00000016,Marina Prado Rivas,"Calle del Aliso, 59",POL-000000016
+CLI-00000017,Samuel Soler Prado,"Calle de la Loma, 17",POL-000000017
+CLI-00000018,Leo Ríos Vega,"Calle de la Loma, 55",POL-000000018
+CLI-00000019,Marina Crespo Ríos,"Calle de la Fuente, 37",POL-000000019
+CLI-00000020,Bruno Oliva Rivas,"Calle del Olivar, 68",POL-000000020
+CLI-00000021,Elena Vega Ríos,"Calle de la Fuente, 93",POL-000000021
+CLI-00000022,Leo Calvo Oliva,"Calle de la Fuente, 24",POL-000000022
+CLI-00000023,Julia Soler Mora,"Calle de las Moreras, 175",POL-000000023
+CLI-00000024,Hugo Vega Abad,"Calle del Olivar, 120",POL-000000024
+CLI-00000025,Clara Vidal Vega,"Calle del Aliso, 175",POL-000000025
+CLI-00000026,Elena Mora Ríos,"Calle de la Loma, 165",POL-000000026
+CLI-00000027,Celia Mora Pardo,"Calle de la Fuente, 1",POL-000000027
+CLI-00000028,Elena Ríos Vidal,"Calle del Olivar, 46",POL-000000028
+CLI-00000029,Clara Ríos Ríos,"Calle de la Loma, 164",POL-000000029
+CLI-00000030,Clara Roca Oliva,"Calle de las Moreras, 139",POL-000000030
+CLI-00000031,Julia Ríos Ríos,"Calle del Olivar, 83",POL-000000031
+CLI-00000032,Irene Soler Ríos,"Calle de la Loma, 62",POL-000000032
+CLI-00000033,Alba Vidal Vega,"Calle del Aliso, 22",POL-000000033
+CLI-00000034,Elena Crespo Mora,"Calle del Olivar, 33",POL-000000034
+CLI-00000035,Nora Roca Calvo,"Calle de las Moreras, 68",POL-000000035
+CLI-00000036,Clara Ríos Pardo,"Calle de las Moreras, 139",POL-000000036
+CLI-00000037,Julia Luna Vidal,"Calle de la Loma, 103",POL-000000037
+CLI-00000038,Marina Roca Pardo,"Calle del Olivar, 116",POL-000000038
+CLI-00000039,Inés Vidal Soler,"Calle del Aliso, 151",POL-000000039
+CLI-00000040,Clara Vidal Vidal,"Calle del Aliso, 162",POL-000000040
+CLI-00000041,Alba Vidal Ríos,"Calle de la Loma, 19",POL-000000041
+CLI-00000042,Clara Vidal Luna,"Calle de las Moreras, 139",POL-000000042
+CLI-00000043,Nora Luna Ríos,"Calle del Olivar, 122",POL-000000043
+CLI-00000044,Leo Rivas León,"Calle de las Moreras, 25",POL-000000044
+CLI-00000045,Inés Roca Abad,"Calle de la Fuente, 120",POL-000000045
+CLI-00000046,Samuel Luna Luna,"Calle del Aliso, 16",POL-000000046
+CLI-00000047,Hugo Luna León,"Calle del Aliso, 64",POL-000000047
+CLI-00000048,Leo Oliva Pardo,"Calle de la Fuente, 47",POL-000000048
+CLI-00000049,Bruno Pardo Ríos,"Calle del Aliso, 114",POL-000000049
+CLI-00000050,Julia León Vega,"Calle del Aliso, 167",POL-000000050
+CLI-00000051,Clara León Calvo,"Calle de las Moreras, 43",POL-000000051
+CLI-00000052,Hugo Crespo Vidal,"Calle de la Fuente, 16",POL-000000052
+CLI-00000053,Nora Abad Calvo,"Calle de la Loma, 117",POL-000000053
+CLI-00000054,Bruno Pardo Calvo,"Calle del Olivar, 170",POL-000000054
+CLI-00000055,Elena Crespo Oliva,"Calle de las Moreras, 15",POL-000000055
+CLI-00000056,Mauro Rivas Soler,"Calle de la Loma, 15",POL-000000056
+CLI-00000057,Alba Vega Crespo,"Calle del Olivar, 41",POL-000000057
+CLI-00000058,Alba Calvo Mora,"Calle de las Moreras, 18",POL-000000058
+CLI-00000059,Mauro Mora León,"Calle de la Fuente, 31",POL-000000059
+CLI-00000060,Diana Vega Vega,"Calle del Aliso, 159",POL-000000060
+CLI-00000061,Inés Pardo Vega,"Calle del Olivar, 81",POL-000000061
+CLI-00000062,Diana Vidal Luna,"Calle de la Loma, 62",POL-000000062
+CLI-00000063,Bruno Abad Luna,"Calle de la Loma, 118",POL-000000063
+CLI-00000064,Celia Ríos Calvo,"Calle del Aliso, 118",POL-000000064
+CLI-00000065,Mauro Calvo Calvo,"Calle del Aliso, 138",POL-000000065
+CLI-00000066,Leo Crespo Mora,"Calle de la Loma, 18",POL-000000066
+CLI-00000067,Diana Vidal Prado,"Calle de la Fuente, 140",POL-000000067
+CLI-00000068,Elena Prado Calvo,"Calle del Olivar, 3",POL-000000068
+CLI-00000069,Marina León Prado,"Calle del Aliso, 35",POL-000000069
+CLI-00000070,Bruno Mora Mora,"Calle del Olivar, 40",POL-000000070
+CLI-00000071,Bruno Prado Vidal,"Calle de la Loma, 53",POL-000000071
+CLI-00000072,Marina Roca Vidal,"Calle de la Fuente, 65",POL-000000072
+CLI-00000073,Diana Ríos Soler,"Calle de la Fuente, 71",POL-000000073
+CLI-00000074,Alba Soler Rivas,"Calle de la Loma, 42",POL-000000074
+CLI-00000075,Elena Pardo Luna,"Calle del Olivar, 3",POL-000000075
+CLI-00000076,Inés Mora Ríos,"Calle de las Moreras, 140",POL-000000076
+CLI-00000077,Alba León Vega,"Calle de las Moreras, 111",POL-000000077
+CLI-00000078,Nora Soler Abad,"Calle del Aliso, 92",POL-000000078
+CLI-00000079,Leo Luna Luna,"Calle de la Loma, 144",POL-000000079
+CLI-00000080,Diana Ríos Calvo,"Calle de las Moreras, 61",POL-000000080
+CLI-00000081,Samuel Oliva Rivas,"Calle de las Moreras, 106",POL-000000081
+CLI-00000082,Alba Oliva Ríos,"Calle de la Fuente, 172",POL-000000082
+CLI-00000083,Samuel Rivas Vidal,"Calle de las Moreras, 180",POL-000000083
+CLI-00000084,Inés Abad Soler,"Calle de la Fuente, 57",POL-000000084
+CLI-00000085,Leo León Pardo,"Calle de la Loma, 59",POL-000000085
+CLI-00000086,Leo Soler Oliva,"Calle de la Loma, 72",POL-000000086
+CLI-00000087,Samuel Mora Rivas,"Calle de la Loma, 165",POL-000000087
+CLI-00000088,Clara Abad Calvo,"Calle del Olivar, 85",POL-000000088
+CLI-00000089,Alba Mora Calvo,"Calle de las Moreras, 149",POL-000000089
+CLI-00000090,Bruno Soler Vega,"Calle de la Loma, 81",POL-000000090
+CLI-00000091,Hugo Roca Crespo,"Calle de la Fuente, 148",POL-000000091
+CLI-00000092,Leo Vidal Luna,"Calle del Aliso, 134",POL-000000092
+CLI-00000093,Diana León Luna,"Calle de las Moreras, 94",POL-000000093
+CLI-00000094,Hugo Mora Roca,"Calle de la Loma, 160",POL-000000094
+CLI-00000095,Celia Roca Mora,"Calle de la Loma, 130",POL-000000095
+CLI-00000096,Bruno Luna Prado,"Calle de la Loma, 142",POL-000000096
+CLI-00000097,Nora Oliva Roca,"Calle de la Fuente, 174",POL-000000097
+CLI-00000098,Elena Ríos Roca,"Calle de la Loma, 104",POL-000000098
+CLI-00000099,Clara León Prado,"Calle de las Moreras, 111",POL-000000099
+CLI-00000100,Julia Vega Roca,"Calle de la Fuente, 114",POL-000000100

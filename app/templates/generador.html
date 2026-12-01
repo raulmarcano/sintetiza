@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="cabecera">
+  <div><div class="kicker">Datos tabulares y documentos</div><h1>Generador de datos</h1>
+  <p>Elige una plantilla, el volumen y la semilla. Revisa la muestra y descarga el lote en el formato que necesites.</p></div>
+  <a class="boton secundario" href="/ayuda/plantillas">+ Crear una plantilla</a>
+</div>
+<div class="paneles">
+  <section class="panel fijo">
+    <h2>Configuración</h2>
+    <form class="pila" method="get" action="{{ url_for('inicio') }}" id="config">
+      <label for="plantilla">Plantilla</label>
+      <select id="plantilla" name="plantilla" onchange="this.form.submit()">
+        {% for k, item in catalogo.items() %}<option value="{{ k }}" {% if k == datos.plantilla %}selected{% endif %}>{{ item.nombre }}</option>{% endfor %}
+      </select>
+      <label for="cantidad">Número de registros</label>
+      <input id="cantidad" name="cantidad" type="number" min="1" step="1" required value="{{ datos.cantidad }}">
+      <div class="atajos" aria-label="Volúmenes habituales">
+        {% for n, t in [(1000, '1K'), (10000, '10K'), (100000, '100K'), (1000000, '1M')] %}<button type="button" class="secundario" data-cantidad="{{ n }}">{{ t }}</button>{% endfor %}
+      </div>
+      <label for="semilla">Semilla</label>
+      <div class="fila">
+        <input id="semilla" name="semilla" type="number" min="0" step="1" required value="{{ datos.semilla }}" aria-describedby="ayuda-semilla">
+        <button type="button" class="secundario" id="azar" title="Semilla aleatoria">⟳</button>
+      </div>
+      <small id="ayuda-semilla">La misma semilla repite exactamente los mismos datos. La vista previa coincide con el inicio del lote.</small>
+      <button type="submit" class="separado">Actualizar muestra</button>
+    </form>
+    {% if plantilla %}
+    <div class="ficha">
+      <div class="kicker">Plantilla</div>
+      <dl>
+        <dt>Registro</dt><dd>{{ plantilla.unidad }}</dd>
+        <dt>Campos</dt><dd>{{ plantilla.campos|length }}{% if plantilla.listas %} · {{ plantilla.listas|length }} con líneas{% endif %}</dd>
+        <dt>Versión</dt><dd>{{ plantilla.version }} · <code title="{{ plantilla.huella }}">{{ plantilla.huella[:10] }}</code></dd>
+        {% if plantilla.listas %}<dt>Redondeo</dt><dd>{{ plantilla.calculo.redondeo|replace('_', ' ') }} · {{ plantilla.calculo.modo }}</dd>{% endif %}
+      </dl>
+      {% if plantilla.reglas %}<div class="kicker">Reglas de negocio</div>
+      <div class="chips">{% for r in plantilla.reglas %}<span class="chip mono">{{ r }}</span>{% endfor %}</div>{% endif %}
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="panel resultado" aria-labelledby="resultado">
+    {% if error %}
+      <div class="error" role="alert"><h2 id="resultado">Revisa la configuración</h2><p>{{ error }}</p></div>
+    {% else %}
+      <div class="encabezado-resultado"><div><div class="kicker">Vista previa</div><h2 id="resultado">{{ plantilla.nombre }}</h2></div>
+        <div class="chips"><span class="chip">{{ cantidad|numero_es }} {{ unidad }}{{ '' if cantidad == 1 else 's' }}</span><span class="semilla">semilla {{ datos.semilla }}</span></div></div>
+      {% if plantilla.documento %}
+        <nav class="pestanas" aria-label="Tipo de vista previa">
+          <a {% if not ver_documento %}aria-current="page"{% endif %} href="{{ url_for('inicio').include_query_params(**datos) }}">Registros</a>
+          <a {% if ver_documento %}aria-current="page"{% endif %} href="{{ url_for('inicio').include_query_params(vista='documento', **datos) }}">Documento</a>
+          {% if plantilla.pdf %}<a href="{{ url_for('documento_pdf').include_query_params(**datos) }}" target="_blank">PDF verificado ↗</a>{% endif %}
+        </nav>
+      {% endif %}
+      {% if ver_documento %}
+        <p class="detalle">Primer documento de {{ cantidad|numero_es }}.</p>
+        <div class="papel">{% with r=muestra[0] %}{% include 'documentos/' ~ plantilla.documento %}{% endwith %}</div>
+      {% else %}
+        <p class="detalle">{{ muestra|length }} de {{ cantidad|numero_es }} registros · {{ plantilla.campos|length }} campos</p>
+        <div class="tabla" tabindex="0" role="region" aria-label="Muestra de {{ plantilla.nombre }}">
+          <table><thead><tr>{% for c in plantilla.campos.values() %}<th scope="col">{{ c.etiqueta }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for r in muestra %}<tr>{% for clave,c in plantilla.campos.items() %}<td>{% if c.tipo in ('lineas', 'desglose_iva') %}<span class="chip">{{ r[clave]|length }} {{ 'elemento' if r[clave]|length == 1 else 'elementos' }}</span>{% elif c.moneda %}{{ r[clave]|euros }}{% else %}{{ r[clave] }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+        </div>
+      {% endif %}
+      <div class="exportar"><h3>Descargar lote</h3>
+        <form method="get" action="{{ url_for('descargar') }}">
+          {% for k,v in datos.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+          <label for="formato" class="sr">Formato de salida</label>
+          <select id="formato" name="formato" aria-label="Formato de salida">
+            {% for f, nombre in formatos.items() %}{% if f != 'pdf' or cantidad <= max_pdf %}<option value="{{ f }}">{{ nombre }}</option>{% endif %}{% endfor %}
+          </select>
+          <button type="submit">Descargar {{ cantidad|numero_es }} {{ 'registro' if cantidad == 1 else 'registros' }} <span aria-hidden="true">↓</span></button>
+          <a class="boton secundario" href="/trabajos?plantilla={{ datos.plantilla }}&cantidad={{ cantidad }}&semilla={{ datos.semilla }}">Lanzar como trabajo</a>
+        </form>
+        {% if cantidad > umbral_trabajo %}<div class="aviso" role="status"><strong>Lote grande.</strong> Para {{ cantidad|numero_es }} registros es mejor un trabajo en segundo plano: usa varios procesos, publica el resultado por partes con su checksum y se puede reanudar si se interrumpe.</div>{% endif %}
+        <small>Importes en céntimos enteros y fechas ISO 8601. Las líneas se exportan como tabla hija con clave externa en SQL y en un CSV propio. El PDF directo admite hasta {{ max_pdf }} documentos, cada uno verificado.</small>
+      </div>
+    {% endif %}
+  </section>
+</div>
+<script>
+const formulario = document.getElementById('config');
+document.querySelectorAll('[data-cantidad]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('cantidad').value = b.dataset.cantidad; formulario.submit();
+}));
+document.getElementById('azar').addEventListener('click', () => {
+  document.getElementById('semilla').value = Math.floor(Math.random() * 1e9); formulario.submit();
+});
+</script>
+{% endblock %}

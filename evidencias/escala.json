@@ -1,0 +1,119 @@
+{
+  "equipo": {
+    "cpu": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel",
+    "nucleos": 14,
+    "ram_gb": 31.4,
+    "sistema": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.7"
+  },
+  "medidas": [
+    {
+      "plantilla": "clientes",
+      "formato": "csv",
+      "filas": 10000,
+      "trabajadores": 1,
+      "segundos": 0.26,
+      "filas_por_segundo": 37760,
+      "bytes": 1126785,
+      "bytes_por_fila": 112.7,
+      "rss_max_mb_por_trabajador": 112.1,
+      "cpu_segundos": 0.25,
+      "reanudacion_segundos": null,
+      "reanudaciones": 0,
+      "estimacion_100M": {
+        "gb": 11.3,
+        "horas": 0.74
+      }
+    },
+    {
+      "plantilla": "facturas",
+      "formato": "csv",
+      "filas": 10000,
+      "trabajadores": 1,
+      "segundos": 0.64,
+      "filas_por_segundo": 15587,
+      "bytes": 1798949,
+      "bytes_por_fila": 179.9,
+      "rss_max_mb_por_trabajador": 170.4,
+      "cpu_segundos": 0.594,
+      "reanudacion_segundos": null,
+      "reanudaciones": 0,
+      "estimacion_100M": {
+        "gb": 18.0,
+        "horas": 1.78
+      }
+    },
+    {
+      "plantilla": "facturas",
+      "formato": "sql",
+      "filas": 10000,
+      "trabajadores": 1,
+      "segundos": 1.75,
+      "filas_por_segundo": 5723,
+      "bytes": 38730408,
+      "bytes_por_fila": 3873.0,
+      "rss_max_mb_por_trabajador": 197.8,
+      "cpu_segundos": 1.688,
+      "reanudacion_segundos": null,
+      "reanudaciones": 0,
+      "estimacion_100M": {
+        "gb": 387.3,
+        "horas": 4.85
+      }
+    },
+    {
+      "plantilla": "facturas",
+      "formato": "pdf",
+      "filas": 200,
+      "trabajadores": 1,
+      "segundos": 59.08,
+      "filas_por_segundo": 3,
+      "bytes": 6140814,
+      "bytes_por_fila": 30704.1,
+      "rss_max_mb_por_trabajador": 316.3,
+      "cpu_segundos": 87.828,
+      "reanudacion_segundos": null,
+      "reanudaciones": 0,
+      "estimacion_100M": {
+        "gb": 3070.4,
+        "horas": 8206.0
+      }
+    },
+    {
+      "plantilla": "clientes",
+      "formato": "csv",
+      "filas": 1000000,
+      "trabajadores": 7,
+      "segundos": 10.26,
+      "filas_por_segundo": 97479,
+      "bytes": 112752575,
+      "bytes_por_fila": 112.8,
+      "rss_max_mb_por_trabajador": 112.0,
+      "cpu_segundos": 43.484,
+      "reanudacion_segundos": 4.91,
+      "reanudaciones": 1,
+      "estimacion_100M": {
+        "gb": 11.3,
+        "horas": 0.28
+      }
+    },
+    {
+      "plantilla": "facturas",
+      "formato": "jsonl",
+      "filas": 1000000,
+      "trabajadores": 7,
+      "segundos": 33.97,
+      "filas_por_segundo": 29435,
+      "bytes": 3001383417,
+      "bytes_por_fila": 3001.4,
+      "rss_max_mb_por_trabajador": 195.1,
+      "cpu_segundos": 215.484,
+      "reanudacion_segundos": null,
+      "reanudaciones": 0,
+      "estimacion_100M": {
+        "gb": 300.1,
+        "horas": 0.94
+      }
+    }
+  ]
+}

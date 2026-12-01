@@ -1,0 +1,7 @@
+<article class="documento factura">
+  <header><p class="sello">Factura sintética de prueba</p><h2>{{ r.emisor }}</h2><p>NIF {{ r.emisor_nif }} · {{ r.numero }} · {{ r.fecha|fecha_corta }} · vence {{ r.vencimiento|fecha_corta }}</p>
+  <p>Facturar a: {{ r.cliente }} · NIF {{ r.cliente_nif }}<br>{{ r.cliente_direccion }}</p></header>
+  <table><thead><tr><th>Concepto</th><th>Ud.</th><th>Precio</th><th>Dto.</th><th>IVA</th><th>Importe</th></tr></thead>
+  <tbody>{% for l in r.lineas %}<tr><td>{{ l.concepto }}</td><td>{{ l.cantidad }}</td><td>{{ l.precio_centimos|euros }}</td><td>{{ l.descuento_pct }} %</td><td>{{ l.iva_pct }} %</td><td>{{ l.base_centimos|euros }}</td></tr>{% endfor %}</tbody></table>
+  <dl><dt>Base imponible</dt><dd>{{ r.base_centimos|euros }}</dd>{% for d in r.desglose_iva %}<dt>IVA {{ d.iva_pct }} % s/ {{ d.base_centimos|euros }}</dt><dd>{{ d.cuota_centimos|euros }}</dd>{% endfor %}<dt><strong>Total factura</strong></dt><dd><strong>{{ r.total_centimos|euros }}</strong></dd></dl>
+</article>

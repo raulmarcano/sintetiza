@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block titulo %}{{ lectura.nombre }} · Alta · AXActitud{% endblock %}
+{% block cabeza %}
+<style>
+  .lienzo { position: relative; display: inline-block; border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; max-width: 100%; margin-top: 12px; background: #fff }
+  .lienzo img { display: block; max-width: 100%; height: auto }
+  .lienzo svg { position: absolute; inset: 0; width: 100%; height: 100% }
+  .caja { fill: rgba(0, 0, 143, .05); stroke: rgba(0, 0, 143, .35); stroke-width: .6; cursor: pointer }
+  .caja:hover { fill: rgba(0, 0, 143, .16) }
+  .caja.sel { fill: rgba(255, 170, 0, .38); stroke: #C77700; stroke-width: 1.2 }
+  .campo { fill: rgba(0, 0, 143, .22); stroke: #00008F; stroke-width: 1.2; pointer-events: none }
+  .campo.formula { fill: rgba(0, 0, 143, .12); stroke-dasharray: 3 2 }
+  .campo.eliminar { fill: rgba(20, 20, 40, .45); stroke: #14142A }
+  .codigo, .campo.qr { fill: rgba(179, 38, 30, .14); stroke: #B3261E; stroke-width: 1.2; pointer-events: none }
+  #svg.dibujando { cursor: crosshair }
+  .editor { display: grid; grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); gap: clamp(14px, 2vw, 24px); align-items: start; padding-bottom: 48px }
+  .editor table { table-layout: fixed; width: 100% }
+  .editor .tabla td, .editor .tabla th { padding: 6px 8px; white-space: normal }
+  .editor .tabla td:first-child { font-family: inherit }
+  .editor table input, .editor table select { width: 100%; min-width: 0; min-height: 34px; padding: 5px 7px; font-size: .82rem }
+  .editor table th:last-child, .editor table td:last-child { width: 2.6rem }
+  .editor table td:last-child button { min-height: 34px; padding: 4px 8px }
+  .auto td { background: #FAFAFE }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 12px; font-size: .78rem; color: var(--apagado); margin-top: 10px }
+  .leyenda i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1.5px solid }
+  .barra-herramientas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between }
+  @media (max-width: 960px) { .editor { grid-template-columns: 1fr } }
+</style>
+{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <div><div class="kicker"><a href="/alta">← Alta</a></div><h1>{{ lectura.nombre }}</h1>
+  <p>{{ 'PDF' if lectura.tipo == 'pdf' else 'Imagen' }} · {{ lectura.paginas|length }} página(s) · lectura por {{ lectura.paginas[0].origen }} · coordenadas en {{ lectura.unidad }}{% if lectura.exif_en_original %} · el original tenía EXIF (no se copia){% endif %}</p></div>
+</div>
+<div class="editor">
+  <section class="panel">
+    <div class="barra-herramientas">
+      <div class="fila"><label for="pagina">Página</label>
+      <select id="pagina">{% for p in lectura.paginas %}<option value="{{ loop.index0 }}">{{ loop.index }} de {{ lectura.paginas|length }}</option>{% endfor %}</select></div>
+      <button type="button" id="dibujar" class="secundario" aria-pressed="false">✎ Dibujar región a eliminar</button>
+    </div>
+    <div class="leyenda">
+      <span><i style="border-color:rgba(0,0,143,.4);background:rgba(0,0,143,.05)"></i>Caja detectada</span>
+      <span><i style="border-color:#C77700;background:rgba(255,170,0,.38)"></i>Seleccionada</span>
+      <span><i style="border-color:#00008F;background:rgba(0,0,143,.22)"></i>Campo</span>
+      <span><i style="border-color:#14142A;background:rgba(20,20,40,.45)"></i>Se elimina</span>
+      <span><i style="border-color:#B3261E;background:rgba(179,38,30,.14)"></i>QR (se sustituye)</span>
+    </div>
+    <div class="lienzo"><img id="img" alt="Página del documento"><svg id="svg"></svg></div>
+  </section>
+
+  <div style="display:grid; gap:clamp(14px, 2vw, 24px)">
+  <section class="panel">
+    <h2><span class="chip">1</span> Marca los campos</h2>
+    <p class="nota">Pulsa las cajas que son datos (Mayús para varias), escribe un nombre y crea el campo. Para firmas, sellos o fotos usa <em>Dibujar región</em>.</p>
+    <div class="fila separado">
+      <input id="nombre" placeholder="Nombre: total, cliente, fecha…" aria-label="Nombre del campo">
+      <button type="button" id="crear">Crear campo</button>
+    </div>
+    <div class="tabla separado"><table><thead><tr><th style="width:28%">Nombre</th><th style="width:28%">Tipo</th><th>Original / fórmula</th><th></th></tr></thead><tbody id="campos"></tbody></table></div>
+    <details><summary>Qué hace cada tipo</summary>
+      <p class="nota"><em>texto</em>: misma forma (palabras por palabras, letras y cifras en los códigos) · <em>persona</em>, <em>direccion</em>, <em>empresa</em>: datos verosímiles en español · <em>importe</em>, <em>fecha</em>, <em>nif</em>, <em>codigo</em>, <em>entero</em>: con el formato del original · <em>formula</em>: calcula a partir de campos anteriores, p. ej. <code>subtotal + propina</code> · <em>texto_fijo</em>: se conserva · <em>eliminar</em>: se borra. Al guardar, las repeticiones del mismo valor se enlazan solas y los QR se sustituyen por uno de prueba.</p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2><span class="chip">2</span> Guarda la versión</h2>
+    <p class="nota">Cada guardado crea una versión nueva; las anteriores se conservan.</p>
+    <div class="fila separado"><button type="button" id="guardar">Guardar versión</button></div>
+    <div id="estado" class="separado" role="status" hidden></div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="chip">3</span> Genera las réplicas</h2>
+    <form id="generar" class="pila" method="get" action="/alta/muestras/{{ lectura.id }}/generar">
+      <div class="fila">
+        <div style="flex:1"><label for="cantidad">Documentos (máx. {{ max_replicas }})</label><input id="cantidad" name="cantidad" type="number" min="1" max="{{ max_replicas }}" value="10" style="width:100%"></div>
+        <div style="flex:1"><label for="semilla">Semilla</label><input id="semilla" name="semilla" type="number" min="0" value="42" style="width:100%"></div>
+      </div>
+      {% if lectura.tipo == 'imagen' %}<label style="font-weight:500"><input type="checkbox" name="ocr" value="true"> Verificar las tres primeras con OCR (≈2 s cada una)</label>{% endif %}
+      <button type="submit" class="separado">Descargar ZIP · {{ 'PDF' if lectura.tipo == 'pdf' else 'PNG' }} + CSV + JSON + informe</button>
+      <small>El ZIP incluye un informe de verificación: valores leídos de vuelta, QR y búsqueda de los datos originales en cada réplica.</small>
+    </form>
+  </section>
+  </div>
+</div>
+<script>
+const ID = {{ lectura.id|tojson }}, TIPOS = {{ tipos|list|tojson }};
+let lectura, campos = [], seleccion = new Set(), pagina = 0;
+const svg = document.getElementById('svg'), img = document.getElementById('img'), cuerpo = document.getElementById('campos');
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+function rect(x0, y0, x1, y1, clase) {
+  const r = document.createElementNS(NS, 'rect');
+  r.setAttribute('x', x0); r.setAttribute('y', y0); r.setAttribute('width', x1 - x0); r.setAttribute('height', y1 - y0);
+  r.setAttribute('class', clase); return r;
+}
+function dibujar() {
+  const p = lectura.paginas[pagina];
+  img.src = `/alta/muestras/${ID}/pagina/${pagina}.png`;
+  svg.setAttribute('viewBox', `0 0 ${p.ancho} ${p.alto}`);
+  svg.innerHTML = '';
+  p.palabras.forEach((w, i) => {
+    const r = rect(w.x0, w.top, w.x1, w.bottom, 'caja' + (seleccion.has(i) ? ' sel' : ''));
+    const t = document.createElementNS(NS, 'title'); t.textContent = `${w.texto} · ${w.tipo_sugerido}` + (w.confianza ? ` · conf. ${w.confianza}` : '');
+    r.appendChild(t);
+    r.addEventListener('click', ev => { if (dibujando) return; if (!ev.shiftKey) seleccion.clear(); seleccion.has(i) ? seleccion.delete(i) : seleccion.add(i); dibujar(); });
+    svg.appendChild(r);
+  });
+  (p.codigos || []).forEach(q => svg.appendChild(rect(...q.bbox, 'codigo')));
+  campos.filter(c => c.pagina === pagina).forEach(c => svg.appendChild(rect(...c.bbox, 'campo ' + c.tipo)));
+}
+// Dibujo de regiones a eliminar (firmas, sellos…) en coordenadas de la página.
+let dibujando = false, inicio = null, provisional = null;
+const boton = document.getElementById('dibujar');
+boton.onclick = () => { dibujando = !dibujando; boton.setAttribute('aria-pressed', dibujando); svg.classList.toggle('dibujando', dibujando); };
+function punto(ev) { const m = svg.getScreenCTM().inverse(); const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m); return [p.x, p.y]; }
+svg.addEventListener('mousedown', ev => { if (!dibujando) return; ev.preventDefault(); inicio = punto(ev);
+  provisional = rect(inicio[0], inicio[1], inicio[0], inicio[1], 'campo eliminar'); svg.appendChild(provisional); }, true);
+svg.addEventListener('mousemove', ev => { if (!inicio) return; const [x, y] = punto(ev);
+  provisional.setAttribute('x', Math.min(x, inicio[0])); provisional.setAttribute('y', Math.min(y, inicio[1]));
+  provisional.setAttribute('width', Math.abs(x - inicio[0])); provisional.setAttribute('height', Math.abs(y - inicio[1])); });
+svg.addEventListener('mouseup', ev => { if (!inicio) return; const [x, y] = punto(ev);
+  const bbox = [Math.min(x, inicio[0]), Math.min(y, inicio[1]), Math.max(x, inicio[0]), Math.max(y, inicio[1])];
+  inicio = null;
+  if (bbox[2] - bbox[0] > 3 && bbox[3] - bbox[1] > 3) campos.push({nombre: `region_${campos.length + 1}`, tipo: 'eliminar', pagina, bbox, original: '', formula: '', tam: 0});
+  tabla(); dibujar(); });
+function tabla() {
+  cuerpo.innerHTML = '';
+  if (!campos.length) { cuerpo.innerHTML = '<tr class="vacia"><td colspan="4">Aún no hay campos. Selecciona cajas en la página.</td></tr>'; return; }
+  campos.forEach((c, i) => {
+    const fila = document.createElement('tr');
+    if (c.origen) fila.className = 'auto';
+    fila.innerHTML = `<td><input value="${esc(c.nombre)}" ${c.origen ? 'disabled' : ''}></td><td><select ${c.origen ? 'disabled' : ''}>${TIPOS.map(t => `<option ${t === c.tipo ? 'selected' : ''}>${t}</option>`).join('')}</select></td>` +
+      `<td><input value="${esc(c.tipo === 'formula' ? c.formula : c.original)}" title="${esc(c.origen ? 'Añadido automáticamente: ' + c.origen : c.original)}" ${c.origen ? 'disabled' : ''}></td>` +
+      `<td>${c.origen ? '' : '<button type="button" class="secundario" aria-label="Quitar">×</button>'}</td>`;
+    const [nombre, tipo, valor] = fila.querySelectorAll('input, select');
+    nombre.onchange = () => c.nombre = nombre.value;
+    tipo.onchange = () => { c.tipo = tipo.value; tabla(); dibujar(); };
+    valor.onchange = () => { if (c.tipo === 'formula') c.formula = valor.value; };
+    const quitar = fila.querySelector('button');
+    if (quitar) quitar.onclick = () => { campos.splice(i, 1); tabla(); dibujar(); };
+    cuerpo.appendChild(fila);
+  });
+}
+document.getElementById('crear').onclick = () => {
+  const p = lectura.paginas[pagina], ws = [...seleccion].sort((a, b) => a - b).map(i => p.palabras[i]);
+  if (!ws.length) return alert('Selecciona al menos una caja en la página');
+  const nombre = document.getElementById('nombre').value.trim() || `campo_${campos.length + 1}`;
+  campos.push({nombre, tipo: ws[0].tipo_sugerido, pagina, original: ws.map(w => w.texto).join(' '), formula: '',
+    tam: Math.max(...ws.map(w => w.tam || 0)),
+    bbox: [Math.min(...ws.map(w => w.x0)), Math.min(...ws.map(w => w.top)), Math.max(...ws.map(w => w.x1)), Math.max(...ws.map(w => w.bottom))]});
+  seleccion.clear(); document.getElementById('nombre').value = ''; tabla(); dibujar();
+};
+document.getElementById('nombre').addEventListener('keydown', ev => { if (ev.key === 'Enter') document.getElementById('crear').click(); });
+document.getElementById('guardar').onclick = async () => {
+  const r = await fetch(`/api/muestras/${ID}/plantilla`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({campos})});
+  const datos = await r.json(), estado = document.getElementById('estado');
+  estado.hidden = false;
+  estado.className = (r.ok ? 'ok' : 'error') + ' separado';
+  estado.textContent = r.ok ? `Versión ${datos.version} guardada · ${datos.campos.filter(c => c.origen).length} elementos añadidos automáticamente (repeticiones y QR).` : datos.error;
+  if (r.ok) { campos = datos.campos; tabla(); dibujar(); }
+};
+document.getElementById('generar').addEventListener('submit', ev => {
+  if (!campos.length) { ev.preventDefault(); alert('Marca y guarda al menos un campo antes de generar'); }
+});
+document.getElementById('pagina').onchange = ev => { pagina = +ev.target.value; seleccion.clear(); dibujar(); };
+fetch(`/api/muestras/${ID}`).then(r => r.json()).then(d => { lectura = d.lectura; campos = d.plantilla ? d.plantilla.campos : []; tabla(); dibujar(); });
+</script>
+{% endblock %}

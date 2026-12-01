@@ -1,0 +1,7 @@
+<article class="documento ticket">
+  <header><p class="sello">Ticket sintético de prueba</p><h2>{{ r.comercio }}</h2><p>NIF {{ r.comercio_nif }} · {{ r.numero }} · {{ r.fecha|fecha_corta }}</p></header>
+  <dl>{% for a in r.articulos %}<dt>{{ a.cantidad }} × {{ a.concepto }} ({{ a.precio_centimos|euros }}){% if a.descuento_pct %} −{{ a.descuento_pct }} %{% endif %}</dt><dd>{{ a.base_centimos|euros }}</dd>{% endfor %}
+  <dt>IVA</dt><dd>{{ r.iva_centimos|euros }}</dd>
+  <dt><strong>TOTAL</strong></dt><dd><strong>{{ r.total_centimos|euros }}</strong></dd>
+  <dt>Entregado</dt><dd>{{ r.efectivo_centimos|euros }}</dd><dt>Cambio</dt><dd>{{ r.cambio_centimos|euros }}</dd></dl>
+</article>

@@ -1,0 +1,7 @@
+<article class="documento contrato">
+  <header><p class="sello">Contrato sintético de prueba · {{ r.referencia }}</p><h2>Contrato de arrendamiento de vivienda</h2></header>
+  <p><strong>Partes.</strong> {{ r.arrendador_tratamiento|capitalize }} {{ r.arrendador }} (DNI {{ r.arrendador_dni }}), en adelante {{ rol('arrendador', r.arrendador_genero) }}, y {{ r.arrendatario_tratamiento }} {{ r.arrendatario }} (DNI {{ r.arrendatario_dni }}), en adelante {{ rol('arrendatario', r.arrendatario_genero) }}.</p>
+  <p><strong>Inmueble.</strong> {{ r.inmueble }}.</p>
+  <p><strong>Vigencia.</strong> {{ r.duracion_meses }} meses, del {{ r.inicio_largo }} al {{ r.fin_largo }}.</p>
+  <p><strong>Renta.</strong> {{ r.renta_mensual_centimos|euros }} al mes ({{ r.renta_mensual_letras }}); {{ r.renta_anual_centimos|euros }} al año ({{ r.renta_anual_letras }}).</p>
+</article>

@@ -1,0 +1,34 @@
+nombre: Tickets
+unidad: ticket
+version: 2
+documento: ticket.html
+# Precios con IVA incluido en los tickets: la cuota se calcula por línea sobre la base.
+calculo: {redondeo: por_linea, modo: ROUND_HALF_UP}
+campos:
+  numero: {etiqueta: Nº de ticket, tipo: secuencia, prefijo: T-, ancho: 8}
+  comercio: {etiqueta: Comercio, tipo: opcion, valores: [Papelería Lumbre, Mercado Jacaranda, Bazar Olmo]}
+  comercio_nif:
+    etiqueta: NIF comercio
+    tipo: mapa
+    base: comercio
+    valores: {Papelería Lumbre: B55555555, Mercado Jacaranda: B66666666, Bazar Olmo: B77777777}
+  fecha: {etiqueta: Fecha, tipo: fecha, desde: '2025-01-01', hasta: '2025-12-31'}
+  moneda: {etiqueta: Moneda, tipo: constante, valor: EUR}
+  articulos:
+    etiqueta: Artículos
+    tipo: lineas
+    min: 1
+    max: 15
+    conceptos: [Bolsa de tela, Caja de cartón, Rollo de papel, Pan de molde, Leche entera, Bolígrafos, Cinta adhesiva, Bolsa de manzanas]
+    cantidad: {min: 1, max: 6}
+    precio: {min: 45, max: 1500}
+    iva: {etiqueta: IVA, tipo: opcion, valores: [21, 10, 4], pesos: [0.5, 0.3, 0.2]}
+    descuento: {etiqueta: Descuento, tipo: opcion, valores: [0, 10, 20], pesos: [0.85, 0.1, 0.05]}
+  base_centimos: {etiqueta: Base, tipo: total_lineas, lineas: articulos, concepto: base, moneda: true}
+  iva_centimos: {etiqueta: IVA, tipo: total_lineas, lineas: articulos, concepto: iva, moneda: true}
+  total_centimos: {etiqueta: Total, tipo: total_lineas, lineas: articulos, concepto: total, moneda: true}
+  efectivo_centimos: {etiqueta: Entregado, tipo: efectivo, total: total_centimos, moneda: true}
+  cambio_centimos: {etiqueta: Cambio, tipo: cambio, total: total_centimos, efectivo: efectivo_centimos, moneda: true}
+reglas:
+  - "efectivo_centimos >= total_centimos"
+  - "cambio_centimos == efectivo_centimos - total_centimos"

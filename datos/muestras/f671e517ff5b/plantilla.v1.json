@@ -1,0 +1,121 @@
+{
+  "muestra": "f671e517ff5b",
+  "nombre": "aliso-configuracion-1.pdf",
+  "version": 1,
+  "guardado": "2026-12-01T20:09:31",
+  "campos": [
+    {
+      "nombre": "numero",
+      "tipo": "codigo",
+      "pagina": 0,
+      "bbox": [
+        470.0,
+        68.76,
+        522.03,
+        77.76
+      ],
+      "original": "A-2025/0607",
+      "formula": "",
+      "tam": 9.0
+    },
+    {
+      "nombre": "fecha",
+      "tipo": "fecha",
+      "pagina": 0,
+      "bbox": [
+        470.0,
+        82.69,
+        515.04,
+        91.69
+      ],
+      "original": "12/06/2025",
+      "formula": "",
+      "tam": 9.0
+    },
+    {
+      "nombre": "cliente",
+      "tipo": "persona",
+      "pagina": 0,
+      "bbox": [
+        40.0,
+        131.99,
+        146.17,
+        141.99
+      ],
+      "original": "Rosalía Benet Quintana",
+      "formula": "",
+      "tam": 10.0
+    },
+    {
+      "nombre": "cliente_nif",
+      "tipo": "nif",
+      "pagina": 0,
+      "bbox": [
+        90.0,
+        147.04,
+        135.83,
+        155.54
+      ],
+      "original": "66019754W",
+      "formula": "",
+      "tam": 8.5
+    },
+    {
+      "nombre": "direccion",
+      "tipo": "direccion",
+      "pagina": 0,
+      "bbox": [
+        90.0,
+        161.04,
+        245.24,
+        169.54
+      ],
+      "original": "Calle de la Paz, 14, 3º B, 46003 Valencia",
+      "formula": "",
+      "tam": 8.5
+    },
+    {
+      "nombre": "firma",
+      "tipo": "eliminar",
+      "pagina": 0,
+      "bbox": [
+        50.0,
+        690.0,
+        210.0,
+        780.0
+      ],
+      "original": "",
+      "formula": "",
+      "tam": 0.0
+    },
+    {
+      "nombre": "sello",
+      "tipo": "eliminar",
+      "pagina": 0,
+      "bbox": [
+        215.0,
+        695.0,
+        315.0,
+        740.0
+      ],
+      "original": "",
+      "formula": "",
+      "tam": 0.0
+    },
+    {
+      "nombre": "qr_p1_1",
+      "tipo": "qr",
+      "pagina": 0,
+      "bbox": [
+        43.7,
+        603.8,
+        106.1,
+        665.8
+      ],
+      "original": "A-2025/0607|66019754W|Rosalía Benet Quintana",
+      "formula": "",
+      "tam": 0,
+      "origen": "codigo detectado"
+    }
+  ]
+}

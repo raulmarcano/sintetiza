@@ -1,0 +1,29 @@
+# Frontal y validación
+fastapi==0.165.0
+uvicorn==0.55.0
+Jinja2==3.1.6
+python-multipart==0.0.34
+pydantic==2.14.4
+PyYAML==6.0.4
+# Motor de datos
+numpy==2.5.5
+pandas==3.1.2
+openpyxl==3.1.5
+Faker==40.63.0
+babel==2.19.0
+num2words==0.5.14
+python-stdnum==2.2
+psutil==7.2.2
+# Documentos PDF (PyMuPDF es AGPL o comercial: revisar antes de distribuir)
+pymupdf==2.2
+pdfplumber==0.11.11
+pypdf==7.2.0
+pypdfium2==5.15.2
+qrcode==8.2
+pillow==13.0.0
+# Imágenes y OCR local en CPU (modelos PaddleOCR en ONNX; sin LLM)
+opencv-python==5.1.0.95
+rapidocr-onnxruntime==1.2.3
+onnxruntime==1.32.0
+# Pruebas
+httpx==0.29.0

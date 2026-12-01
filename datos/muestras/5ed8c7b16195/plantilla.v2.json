@@ -1,0 +1,36 @@
+{
+  "muestra": "5ed8c7b16195",
+  "nombre": "foto-ticket.webp",
+  "version": 2,
+  "guardado": "2026-12-01T20:44:06",
+  "campos": [
+    {
+      "nombre": "rest",
+      "tipo": "empresa",
+      "pagina": 0,
+      "bbox": [
+        214.0,
+        59.0,
+        390.0,
+        82.0
+      ],
+      "original": "Main Street Restaurant",
+      "formula": "",
+      "tam": 18.4
+    },
+    {
+      "nombre": "total",
+      "tipo": "importe",
+      "pagina": 0,
+      "bbox": [
+        318.0,
+        423.0,
+        400.0,
+        442.0
+      ],
+      "original": "USD$29.01",
+      "formula": "",
+      "tam": 15.2
+    }
+  ]
+}

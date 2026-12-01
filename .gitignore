@@ -1,0 +1,24 @@
+# Entorno y cachés
+.venv/
+__pycache__/
+*.pyc
+
+# Datos locales: lo que se sube desde la app (puede contener documentos reales),
+# los lotes generados y el estado de los trabajos. No se publican...
+datos/*
+
+# ...salvo estos ejemplos ficticios, para que la app arranque con contenido.
+# Se nombran uno a uno: lo que se suba después desde la app sigue sin entrar en git.
+!datos/muestras/
+datos/muestras/*
+!datos/muestras/f671e517ff5b/
+!datos/muestras/5ed8c7b16195/
+!datos/plantillas/
+datos/plantillas/*
+!datos/plantillas/pedidos_prueba.yaml
+!datos/plantillas/polizas_hogar.yaml
+!datos/muestras-ensayo/
+!datos/demo/
+
+# Copia local del repositorio remoto (no forma parte del proyecto)
+sintetiza/

@@ -1,0 +1,125 @@
+{
+  "aliso-configuracion-1": {
+    "archivo": "aliso-configuracion-1.pdf",
+    "personales": [
+      "A-2025/0607",
+      "Rosalía Benet Quintana",
+      "66019754W",
+      "Calle de la Paz, 14, 3º B, 46003 Valencia",
+      "Firmante Teodoro Ortega"
+    ],
+    "testigos": [
+      "TESTIGO-OCR-INVISIBLE-CONFIGURACION1",
+      "TESTIGO-META-AUTOR-CONFIGURACION1",
+      "TESTIGO-META-CLAVE-CONFIGURACION1",
+      "TESTIGO-XMP-CONFIGURACION1",
+      "TESTIGO-FORMULARIO-CONFIGURACION1",
+      "TESTIGO-ANOTACION-CONFIGURACION1",
+      "TESTIGO-ADJUNTO-CONFIGURACION1",
+      "TESTIGO-MARCADOR-CONFIGURACION1",
+      "TESTIGO-ENLACE-CONFIGURACION1",
+      "TESTIGO-JAVASCRIPT-CONFIGURACION1",
+      "TESTIGO-REVISION-CONFIGURACION1"
+    ]
+  },
+  "aliso-configuracion-2": {
+    "archivo": "aliso-configuracion-2.pdf",
+    "personales": [
+      "A-2025/0113",
+      "Ezequiel Montoro Valls",
+      "27971821A",
+      "Avenida del Puerto, 220, 46023 Valencia",
+      "Firmante Begoña Ortega"
+    ],
+    "testigos": [
+      "TESTIGO-OCR-INVISIBLE-CONFIGURACION2",
+      "TESTIGO-META-AUTOR-CONFIGURACION2",
+      "TESTIGO-META-CLAVE-CONFIGURACION2",
+      "TESTIGO-XMP-CONFIGURACION2",
+      "TESTIGO-FORMULARIO-CONFIGURACION2",
+      "TESTIGO-ANOTACION-CONFIGURACION2",
+      "TESTIGO-ADJUNTO-CONFIGURACION2",
+      "TESTIGO-MARCADOR-CONFIGURACION2",
+      "TESTIGO-ENLACE-CONFIGURACION2",
+      "TESTIGO-JAVASCRIPT-CONFIGURACION2",
+      "TESTIGO-REVISION-CONFIGURACION2"
+    ]
+  },
+  "aliso-reservada": {
+    "archivo": "aliso-reservada.pdf",
+    "personales": [
+      "A-2025/0105",
+      "Catalina Ferrer Ugarte",
+      "15543876Q",
+      "Plaza Mayor, 2, 12001 Castellón de la Plana",
+      "Firmante Damián Ortega"
+    ],
+    "testigos": [
+      "TESTIGO-OCR-INVISIBLE-RESERVADA",
+      "TESTIGO-META-AUTOR-RESERVADA",
+      "TESTIGO-META-CLAVE-RESERVADA",
+      "TESTIGO-XMP-RESERVADA",
+      "TESTIGO-FORMULARIO-RESERVADA",
+      "TESTIGO-ANOTACION-RESERVADA",
+      "TESTIGO-ADJUNTO-RESERVADA",
+      "TESTIGO-MARCADOR-RESERVADA",
+      "TESTIGO-ENLACE-RESERVADA",
+      "TESTIGO-JAVASCRIPT-RESERVADA",
+      "TESTIGO-REVISION-RESERVADA"
+    ]
+  },
+  "aliso-v2": {
+    "archivo": "aliso-v2.pdf",
+    "personales": [
+      "A-2025/0466",
+      "Damián Iturbe Sáez",
+      "59224427W",
+      "Calle Real, 7, 03001 Alicante",
+      "Firmante Catalina Ortega"
+    ],
+    "testigos": [
+      "TESTIGO-OCR-INVISIBLE-V2",
+      "TESTIGO-META-AUTOR-V2",
+      "TESTIGO-META-CLAVE-V2",
+      "TESTIGO-XMP-V2",
+      "TESTIGO-FORMULARIO-V2",
+      "TESTIGO-ANOTACION-V2",
+      "TESTIGO-ADJUNTO-V2",
+      "TESTIGO-MARCADOR-V2",
+      "TESTIGO-ENLACE-V2",
+      "TESTIGO-JAVASCRIPT-V2",
+      "TESTIGO-REVISION-V2"
+    ]
+  },
+  "aliso-escaneada": {
+    "archivo": "aliso-escaneada.pdf",
+    "personales": [
+      "A-2025/0314",
+      "Begoña Lladó Carmona",
+      "98753942S",
+      "Camino Viejo, 31, 46980 Paterna",
+      "Firmante Ezequiel Ortega"
+    ],
+    "testigos": [
+      "TESTIGO-OCR-INVISIBLE-ESCANEADA",
+      "TESTIGO-META-AUTOR-ESCANEADA",
+      "TESTIGO-META-CLAVE-ESCANEADA",
+      "TESTIGO-XMP-ESCANEADA",
+      "TESTIGO-FORMULARIO-ESCANEADA",
+      "TESTIGO-ANOTACION-ESCANEADA",
+      "TESTIGO-ADJUNTO-ESCANEADA",
+      "TESTIGO-MARCADOR-ESCANEADA",
+      "TESTIGO-ENLACE-ESCANEADA",
+      "TESTIGO-JAVASCRIPT-ESCANEADA",
+      "TESTIGO-REVISION-ESCANEADA"
+    ]
+  },
+  "ajena-bruma": {
+    "archivo": "ajena-bruma.pdf",
+    "personales": [
+      "Hortensia Vela Ruiz",
+      "71234567K"
+    ],
+    "testigos": []
+  }
+}

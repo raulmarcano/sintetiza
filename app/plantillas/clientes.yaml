@@ -1,0 +1,8 @@
+nombre: Clientes
+unidad: cliente
+version: 2
+campos:
+  id: {etiqueta: ID, tipo: secuencia, prefijo: CLI-, ancho: 8}
+  nombre: {etiqueta: Nombre, tipo: persona}
+  direccion: {etiqueta: Dirección, tipo: direccion}
+  poliza: {etiqueta: Nº de póliza, tipo: secuencia, prefijo: POL-, ancho: 9}

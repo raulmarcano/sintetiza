@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Trabajo {{ t.id }} · AXActitud{% endblock %}
+{% block cabeza %}{% if t.estado in ('en_curso', 'pendiente') %}<meta http-equiv="refresh" content="2">{% endif %}{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <div><div class="kicker"><a href="/trabajos">← Trabajos</a></div><h1>Trabajo {{ t.id }}</h1>
+  <p>{{ t.plantilla }} · {{ t.cantidad|numero_es }} registros · semilla {{ t.semilla }} · {{ t.formato }} · {{ t.trabajadores }} procesos</p></div>
+  <span class="estado {{ t.estado }}" style="font-size:.9rem">{{ t.estado|replace('_', ' ') }}</span>
+</div>
+<div class="paneles" style="grid-template-columns: minmax(0, 1fr)">
+<section class="panel">
+  <div class="encabezado-resultado"><h2>Progreso</h2><strong style="color:var(--marca)">{{ (t.progreso * 100)|decimal_es }} %</strong></div>
+  <progress class="separado" max="1" value="{{ t.progreso }}">{{ (t.progreso * 100)|round(1) }} %</progress>
+  <p class="detalle">{{ t.filas|numero_es }} de {{ t.cantidad|numero_es }} registros · {{ t.unidades.publicadas }} de {{ t.unidades.total }} partes publicadas · {{ t.reanudaciones }} reanudaciones{% if t.mensaje %} · {{ t.mensaje }}{% endif %}</p>
+  {% if t.estado in ('interrumpido', 'error') %}<form method="post" action="/trabajos/{{ t.id }}/reanudar"><button type="submit">Reanudar donde se quedó</button></form>{% endif %}
+  {% if t.estado in ('en_curso', 'pendiente') %}<small>La página se actualiza cada 2 segundos.</small>{% endif %}
+
+  <h2 class="separado">Métricas</h2>
+  <dl class="metricas">
+    <div class="metrica"><dt>Tiempo activo</dt><dd>{{ t.metricas.segundos_activos|decimal_es }} s</dd></div>
+    <div class="metrica"><dt>Registros / s</dt><dd>{{ t.metricas.filas_por_segundo|int|numero_es if t.metricas.filas_por_segundo else '—' }}</dd></div>
+    <div class="metrica"><dt>Bytes / registro</dt><dd>{{ t.metricas.bytes_por_unidad|decimal_es if t.metricas.bytes_por_unidad else '—' }}</dd></div>
+    <div class="metrica"><dt>Tamaño total</dt><dd>{{ (t.bytes / 1048576)|decimal_es }} MB</dd></div>
+    <div class="metrica"><dt>RAM máx. / proceso</dt><dd>{{ t.metricas.rss_max_mb|decimal_es }} MB</dd></div>
+    <div class="metrica"><dt>CPU</dt><dd>{{ t.metricas.cpu_segundos|decimal_es }} s</dd></div>
+  </dl>
+  <p class="detalle">Huella de la plantilla <code title="{{ t.huella }}">{{ t.huella[:16] }}</code>: identifica la versión exacta con la que se generó el lote.</p>
+
+  {% if t.incidencias %}<h2 class="separado">Incidencias para revisión humana</h2>
+  <div class="aviso separado"><ul style="margin:0;padding-left:1.1rem">{% for i in t.incidencias %}<li><strong>{{ i.registro }}</strong>: {{ i.detalle }}</li>{% endfor %}</ul></div>{% endif %}
+
+  <h2 class="separado">Archivos</h2>
+  <div class="atajos separado"><a class="boton secundario" href="/trabajos/{{ t.id }}/archivos/manifiesto.json">manifiesto.json</a>{% if t.formato == 'sql' %}<a class="boton secundario" href="/trabajos/{{ t.id }}/archivos/000-esquema.sql">000-esquema.sql</a>{% endif %}</div>
+  <div class="tabla separado"><table><thead><tr><th>Archivo</th><th>Registros</th><th>Bytes</th><th>SHA-256</th></tr></thead>
+  <tbody>{% for a in t.archivos[:200] %}<tr><td><a href="/trabajos/{{ t.id }}/archivos/{{ a.archivo }}">{{ a.archivo }}</a></td><td>{{ a.filas|numero_es }}</td><td>{{ a.bytes|numero_es }}</td><td><code>{{ a.sha256[:16] }}…</code></td></tr>
+  {% else %}<tr class="vacia"><td colspan="4">Aún no hay partes publicadas.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+</div>
+{% endblock %}

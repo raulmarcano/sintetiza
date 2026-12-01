@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block titulo %}Cómo crear una plantilla · AXActitud{% endblock %}
+{% block cabeza %}
+<style>
+  .ayuda { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 24px); align-items: start; padding-bottom: 48px }
+  .ayuda textarea { width: 100%; min-height: 32rem; font: .84rem/1.5 ui-monospace, Consolas, monospace; padding: .8rem;
+                    tab-size: 2; border: 1px solid #BFC3DA; border-radius: 10px; background: #FBFBFF; color: var(--tinta); resize: vertical }
+  .ayuda textarea:focus { border-color: var(--marca) }
+  .ayuda table td, .ayuda table th { vertical-align: top; font-size: .84rem; white-space: normal }
+  .ayuda .tabla td:first-child { white-space: nowrap }
+  .ayuda .grupo td { background: var(--marca-tinte); color: var(--marca); font-weight: 700; font-family: inherit; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em }
+  .lista { padding-left: 1.1rem; margin: 12px 0 0; display: grid; gap: 6px; font-size: .9rem }
+  .indice { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
+  .indice a { text-decoration: none }
+  .ayuda section h2 { scroll-margin-top: 80px }
+  .ayuda section h2:not(:first-child) { margin-top: 26px }
+  .botones { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: 12px }
+  .ayuda .ok, .ayuda .error { margin-top: 14px }
+  @media (max-width: 960px) { .ayuda { grid-template-columns: 1fr } }
+</style>
+{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <div><div class="kicker">Guía</div><h1>Cómo crear una plantilla</h1>
+  <p>Una plantilla es un archivo YAML que describe los campos de cada registro: su tipo, su rango y cómo se relacionan. Escríbela aquí, pruébala con una muestra y guárdala para usarla en el generador.</p>
+  <nav class="indice" aria-label="Contenido"><a class="chip" href="#estructura">1 · Estructura</a><a class="chip" href="#tipos">2 · Tipos de campo</a><a class="chip" href="#valores">Rangos, pesos y distribuciones</a><a class="chip" href="#reglas">3 · Reglas</a><a class="chip" href="#otras">4 · Otras formas</a><a class="chip" href="#probar">Probar y guardar →</a></nav></div>
+  <a class="boton secundario" href="/ayuda/plantillas/ejemplo.yaml">↓ Descargar ejemplo</a>
+</div>
+
+<div class="ayuda">
+<section class="panel">
+  <h2 id="estructura">1 · Estructura</h2>
+  <pre>nombre: Pedidos de prueba     # nombre visible
+unidad: pedido                # cómo se llama cada registro
+version: 1
+campos:                       # en orden: un campo puede usar los anteriores
+  nombre_del_campo:
+    etiqueta: Texto de la columna
+    tipo: …                   # ver la tabla de tipos
+    …                         # parámetros del tipo
+reglas:                       # opcional: condiciones de TODAS las filas
+  - "entrega > fecha"</pre>
+  <ul class="lista">
+    <li>Los nombres de campo van en minúsculas, sin espacios ni tildes: <code>precio_centimos</code>.</li>
+    <li>Los <strong>importes se guardan en céntimos</strong> (enteros). Añade <code>moneda: true</code> para mostrarlos como <code>72,42 €</code>.</li>
+    <li>Las fechas van como <code>'2025-01-31'</code>, entre comillas.</li>
+    <li>Un campo solo puede referirse a campos que estén <strong>encima</strong> de él.</li>
+    <li>La forma corta <code>{etiqueta: Cliente, tipo: persona}</code> equivale a escribir cada clave en su propia línea.</li>
+  </ul>
+
+  <h2 id="tipos">2 · Tipos de campo</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Tipo</th><th>Qué genera</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr class="grupo"><td colspan="3">Identificadores e identidades</td></tr>
+      <tr><td><code>secuencia</code></td><td>ID único y correlativo</td><td><code>{tipo: secuencia, prefijo: PED-, ancho: 6}</code> → PED-000001</td></tr>
+      <tr><td><code>persona</code></td><td>Nombre y dos apellidos (Faker es_ES). <code>genero</code> opcional</td><td><code>{tipo: persona}</code></td></tr>
+      <tr><td><code>direccion</code></td><td>Calle, número, código postal coherente con la provincia</td><td><code>{tipo: direccion}</code></td></tr>
+      <tr><td><code>empresa</code></td><td>Razón social (Faker) o de una lista cerrada</td><td><code>{tipo: empresa, valores: [Aliso SL, Bruma SL]}</code></td></tr>
+      <tr><td><code>nif</code></td><td>DNI o CIF con letra de control válida</td><td><code>{tipo: nif, clase: cif}</code></td></tr>
+      <tr><td><code>genero</code> / <code>tratamiento</code></td><td>H/M y «don»/«doña» derivado</td><td><code>{tipo: tratamiento, genero: titular_genero}</code></td></tr>
+      <tr class="grupo"><td colspan="3">Valores</td></tr>
+      <tr><td><code>opcion</code></td><td>Uno de una lista, con pesos opcionales</td><td><code>{tipo: opcion, valores: [web, app], pesos: [3, 1]}</code></td></tr>
+      <tr><td><code>entero</code></td><td>Entero en [min, max]; uniforme o lognormal; rango según otro campo con <code>por</code>/<code>rangos</code></td><td><code>{tipo: entero, min: 1, max: 10}</code></td></tr>
+      <tr><td><code>constante</code></td><td>Siempre el mismo valor</td><td><code>{tipo: constante, valor: EUR}</code></td></tr>
+      <tr><td><code>mapa</code></td><td>Valor que depende de otro campo</td><td><code>{tipo: mapa, base: emisor, valores: {Aliso SL: B12345674}}</code></td></tr>
+      <tr class="grupo"><td colspan="3">Fechas</td></tr>
+      <tr><td><code>fecha</code></td><td>Fecha en un rango</td><td><code>{tipo: fecha, desde: '2025-01-01', hasta: '2025-12-31'}</code></td></tr>
+      <tr><td><code>dias_despues</code></td><td>Otra fecha + N días</td><td><code>{tipo: dias_despues, base: fecha, dias: 30}</code></td></tr>
+      <tr><td><code>meses_despues</code></td><td>Otra fecha + N meses (número o campo)</td><td><code>{tipo: meses_despues, base: inicio, meses: duracion}</code></td></tr>
+      <tr><td><code>fecha_larga</code></td><td>«5 de marzo de 2025»</td><td><code>{tipo: fecha_larga, base: fecha}</code></td></tr>
+      <tr class="grupo"><td colspan="3">Cálculos (reglas de negocio)</td></tr>
+      <tr><td><code>suma</code> / <code>resta</code> / <code>producto</code></td><td>Operación entre dos campos</td><td><code>{tipo: producto, campos: [unidades, precio_centimos]}</code></td></tr>
+      <tr><td><code>porcentaje</code></td><td>base × tasa / 100, redondeado al céntimo</td><td><code>{tipo: porcentaje, base: base_centimos, tasa: iva_pct}</code></td></tr>
+      <tr><td><code>importe_letras</code></td><td>«setenta y dos euros con cuarenta y dos céntimos»</td><td><code>{tipo: importe_letras, base: total_centimos}</code></td></tr>
+      <tr class="grupo"><td colspan="3">Documentos con líneas (ver <code>app/plantillas/facturas.yaml</code>)</td></tr>
+      <tr><td><code>lineas</code></td><td>Lista de líneas: concepto, cantidad, precio, descuento, IVA</td><td>ver abajo</td></tr>
+      <tr><td><code>total_lineas</code></td><td>bruto, descuento, base, iva, retencion o total de las líneas</td><td><code>{tipo: total_lineas, lineas: lineas, concepto: total}</code></td></tr>
+      <tr><td><code>desglose_iva</code></td><td>Base y cuota por tipo de IVA</td><td><code>{tipo: desglose_iva, lineas: lineas}</code></td></tr>
+      <tr><td><code>efectivo</code> / <code>cambio</code></td><td>Dinero entregado y cambio de un ticket</td><td><code>{tipo: cambio, total: total_centimos, efectivo: efectivo_centimos}</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="valores">Rangos, pesos y distribuciones</h2>
+  <p class="nota">Son las tres formas de decir <em>qué valores</em> puede tomar un campo y <em>con qué frecuencia</em> aparece cada uno.</p>
+  <ul class="lista">
+    <li><strong>Rango</strong> (<code>min</code> / <code>max</code>): los límites. <code>{tipo: entero, min: 1, max: 10}</code> nunca da 0 ni 11. Sin más indicaciones, todos los valores del rango salen con la misma probabilidad (distribución uniforme).</li>
+    <li><strong>Pesos</strong> (<code>pesos</code>, en listas de opciones): cuántas veces sale cada opción respecto a las demás. <code>valores: [web, app, teléfono]</code> con <code>pesos: [6, 3, 1]</code> da aproximadamente un 60 % web, 30 % app y 10 % teléfono. No tienen que sumar 1 ni 100.</li>
+    <li><strong>Distribución</strong> (<code>distribucion</code>, en enteros): la forma en que se reparten los valores dentro del rango. Con <code>uniforme</code> todos son igual de probables. Con <code>lognormal</code> hay muchos valores pequeños y pocos grandes, que es lo habitual en importes: <code>mediana</code> es el valor central (la mitad queda por debajo) y <code>sigma</code> la dispersión (0,3 = valores parecidos; 1 = muy variados). Los valores siempre se recortan al rango.</li>
+  </ul>
+  <pre>importe_centimos:
+  tipo: entero
+  min: 199          # rango: de 1,99 €…
+  max: 25000        # …a 250,00 €
+  distribucion: {tipo: lognormal, mediana: 1500, sigma: 0.8}   # la mitad, por debajo de 15 €
+  moneda: true</pre>
+  <p class="nota">Al crear una plantilla desde un CSV de ejemplo, los tres se calculan solos: el rango con el mínimo y el máximo observados, los pesos con la frecuencia de cada categoría y la lognormal cuando los importes están muy concentrados en valores bajos.</p>
+
+  <details><summary>Ejemplo de líneas de factura</summary>
+  <pre>calculo: {redondeo: por_linea, modo: ROUND_HALF_UP}   # o base_agrupada
+campos:
+  numero: {etiqueta: Nº, tipo: secuencia, prefijo: F-, ancho: 7}
+  lineas:
+    etiqueta: Líneas
+    tipo: lineas
+    min: 1
+    max: 40
+    conceptos: [Transporte, Mantenimiento, Material]
+    cantidad: {min: 1, max: 12}
+    precio: {min: 50, max: 90000}
+    iva: {etiqueta: IVA, tipo: opcion, valores: [21, 10, 4], pesos: [8, 1.5, 0.5]}
+    descuento: {etiqueta: Dto, tipo: opcion, valores: [0, 5, 10]}
+  base_centimos: {etiqueta: Base, tipo: total_lineas, lineas: lineas, concepto: base, moneda: true}
+  total_centimos: {etiqueta: Total, tipo: total_lineas, lineas: lineas, concepto: total, moneda: true}
+  desglose_iva: {etiqueta: Desglose, tipo: desglose_iva, lineas: lineas}</pre>
+  <p>En CSV las líneas se descargan aparte (<em>CSV · Líneas</em>); en SQL van en una tabla hija con clave externa.</p>
+  </details>
+
+  <details><summary>Rango que depende de otro campo</summary>
+  <pre>  proveedor: {etiqueta: Proveedor, tipo: opcion, valores: [Aliso, Bruma]}
+  importe_centimos:
+    etiqueta: Importe
+    tipo: entero
+    min: 1000
+    max: 50000
+    por: proveedor
+    rangos: {Aliso: {min: 1000, max: 9000}, Bruma: {min: 20000, max: 50000}}
+    moneda: true</pre>
+  </details>
+
+  <h2 id="reglas">3 · Reglas</h2>
+  <p>Las <code>reglas</code> son condiciones que deben cumplir todas las filas. Se escriben con los nombres de los campos: <code>total_centimos &gt;= base_centimos</code>, <code>fin &gt; inicio</code>, <code>cambio_centimos == efectivo_centimos - total_centimos</code>. Si una fila no las cumple, la plantilla se rechaza e indica qué regla ha fallado.</p>
+
+  <h2 id="otras">4 · Otras formas de crearla</h2>
+  <ul class="lista">
+    <li><a href="/alta">Alta → Datos o esquema</a>: sube un CSV, JSON o Excel con ejemplos y la plantilla se infiere sola (tipos, rangos, frecuencias). Después puedes ajustarla aquí.</li>
+    <li>Copia un archivo de <code>app/plantillas/</code> (clientes, facturas, tickets, contratos) como punto de partida.</li>
+    <li><a href="/ayuda/plantillas/ejemplo.yaml">Descarga este ejemplo</a> y edítalo en tu editor.</li>
+  </ul>
+</section>
+
+<section class="panel fijo">
+  <h2 id="probar">Prueba tu plantilla</h2>
+  <p class="nota">Edita el ejemplo o pega tu YAML. <em>Probar</em> valida el esquema, genera 200 filas para comprobar las reglas y enseña 5.</p>
+  <form class="pila" method="post" action="/ayuda/plantillas">
+    <label for="clave">Nombre del archivo (identificador)</label>
+    <input id="clave" name="clave" value="{{ clave }}" pattern="[a-zA-Z][a-zA-Z0-9_ ]*" required>
+    <small>Se guardará en <code>datos/plantillas/{{ clave }}.yaml</code> y aparecerá en el generador.</small>
+    <label for="texto">YAML</label>
+    <textarea id="texto" name="texto" spellcheck="false" wrap="off">{{ texto }}</textarea>
+    <div class="botones">
+      <button type="submit" name="accion" value="probar" class="secundario">Probar (5 registros)</button>
+      <button type="submit" name="accion" value="guardar">Guardar y usar en el generador</button>
+      <a class="boton fantasma" href="/ayuda/plantillas">Restaurar el ejemplo</a>
+    </div>
+  </form>
+  {% if error %}
+    <div class="error" role="alert"><h3>La plantilla no es válida</h3><pre>{{ error }}</pre></div>
+  {% elif muestra %}
+    <div class="ok"><strong>Plantilla válida.</strong> {{ plantilla.campos|length }} campos{% if plantilla.reglas %} · {{ plantilla.reglas|length }} reglas cumplidas en 200 filas de prueba{% endif %}. Muestra con semilla 42:</div>
+    <div class="tabla separado"><table><thead><tr>{% for c in plantilla.campos.values() %}<th>{{ c.etiqueta }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in muestra %}<tr>{% for k, c in plantilla.campos.items() %}<td>{% if c.tipo in ('lineas', 'desglose_iva') %}{{ r[k]|length }} elem.{% elif c.moneda %}{{ r[k]|euros }}{% else %}{{ r[k] }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+  {% endif %}
+</section>
+</div>
+<script>
+// Tabulador = dos espacios dentro del editor (YAML no admite tabuladores).
+document.getElementById('texto').addEventListener('keydown', ev => {
+  if (ev.key !== 'Tab') return;
+  ev.preventDefault();
+  const t = ev.target, i = t.selectionStart;
+  t.value = t.value.slice(0, i) + '  ' + t.value.slice(t.selectionEnd);
+  t.selectionStart = t.selectionEnd = i + 2;
+});
+</script>
+{% endblock %}

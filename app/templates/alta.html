@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}Alta · AXActitud{% endblock %}
+{% block contenido %}
+<div class="cabecera">
+  <div><div class="kicker">Datos de origen</div><h1>Alta</h1>
+  <p>Replica un documento de ejemplo con datos sintéticos, o crea una plantilla a partir de datos de ejemplo o de un esquema.</p></div>
+</div>
+{% if error %}<div class="error" role="alert"><h3>No se ha podido procesar el archivo</h3><p>{{ error }}</p></div>{% endif %}
+<div class="dos">
+  <section class="panel tarjeta-alta">
+    <div class="icono" aria-hidden="true">⧉</div>
+    <h2>Replicar un documento</h2>
+    <p class="nota">Facturas, tickets, contratos… en PDF o foto. La réplica conserva el documento y cambia solo los datos marcados.</p>
+    <ol class="pasos">
+      <li><span><strong>Sube</strong> el PDF o la imagen. Se leen las cajas de texto y los QR.</span></li>
+      <li><span><strong>Marca</strong> qué cajas son datos y dibuja las firmas o sellos que hay que eliminar.</span></li>
+      <li><span><strong>Genera</strong> N réplicas verificadas, en el mismo formato, con sus datos en CSV y JSON.</span></li>
+    </ol>
+    <form method="post" action="/alta/muestras" enctype="multipart/form-data" class="zona" data-espera="Leyendo el documento…">
+      <label for="doc">PDF, PNG, JPG, TIFF o WEBP</label>
+      <input id="doc" name="archivo" type="file" accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp" required>
+      <small>PDF digital: lectura directa (pdfplumber). Imagen o escaneo: OCR local en CPU (RapidOCR). La primera lectura OCR tarda unos 20 s en cargar el modelo.</small>
+      <button type="submit">Leer documento</button>
+    </form>
+  </section>
+  <section class="panel tarjeta-alta">
+    <div class="icono" aria-hidden="true">▦</div>
+    <h2>Crear una plantilla desde datos</h2>
+    <p class="nota">Para generar tablas (CSV, JSON, SQL) que imiten unos datos existentes, o para registrar un esquema ya escrito.</p>
+    <ol class="pasos">
+      <li><span><strong>Sube</strong> un CSV, JSON o Excel con ejemplos, o un YAML/JSON con el esquema.</span></li>
+      <li><span>Se <strong>infieren</strong> tipos, rangos, frecuencias, secuencias, NIF y distribuciones.</span></li>
+      <li><span>La plantilla aparece en el <strong>Generador</strong>; puedes ajustarla en <a href="/ayuda/plantillas">Cómo crear una plantilla</a>.</span></li>
+    </ol>
+    <form method="post" action="/alta/esquemas" enctype="multipart/form-data" class="zona" data-espera="Analizando los datos…">
+      <label for="esq">CSV, JSON, XLSX, YAML</label>
+      <input id="esq" name="archivo" type="file" accept=".csv,.json,.yaml,.yml,.xlsx,.xls" required>
+      <small>El nombre del archivo será el nombre de la plantilla (p. ej. <code>pedidos.csv</code> → <code>pedidos</code>).</small>
+      <button type="submit">Crear plantilla</button>
+    </form>
+  </section>
+</div>
+<section class="panel" style="margin-bottom:48px">
+  <div class="encabezado-resultado"><h2>Documentos dados de alta</h2><span class="chip">{{ muestras|length }}</span></div>
+  <div class="tabla separado"><table><thead><tr><th>Documento</th><th>Tipo</th><th>Páginas</th><th>Campos marcados</th><th>Versión</th><th></th></tr></thead>
+  <tbody>{% for m in muestras %}<tr>
+    <td><a href="/alta/muestras/{{ m.id }}">{{ m.nombre }}</a></td>
+    <td><span class="chip">{{ 'PDF' if m.tipo == 'pdf' else 'Imagen' }}</span></td><td>{{ m.paginas }}</td>
+    <td>{% if m.campos %}{{ m.campos }}{% else %}<span class="estado revision">sin marcar</span>{% endif %}</td>
+    <td>{{ ('v' ~ m.version) if m.version else '—' }}</td>
+    <td><a class="boton secundario" href="/alta/muestras/{{ m.id }}">{{ 'Editar' if m.campos else 'Marcar campos' }}</a></td></tr>
+  {% else %}<tr class="vacia"><td colspan="6">Todavía no hay documentos. Puedes probar con las muestras de ensayo de <code>datos/muestras-ensayo/</code>.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<script>
+// Indica que el servidor está trabajando (el OCR puede tardar).
+document.querySelectorAll('form[data-espera]').forEach(f => f.addEventListener('submit', () => {
+  const b = f.querySelector('button'); b.disabled = true; b.textContent = f.dataset.espera;
+}));
+</script>
+{% endblock %}

@@ -1,0 +1,75 @@
+{
+  "nombre": "Pólizas de hogar",
+  "unidad": "póliza",
+  "version": 1,
+  "campos": {
+    "poliza": {"etiqueta": "Nº de póliza", "tipo": "secuencia", "prefijo": "HOG-", "ancho": 8},
+    "tomador_genero": {"etiqueta": "Género", "tipo": "genero", "pesos": [0.5, 0.5]},
+    "tomador_tratamiento": {"etiqueta": "Tratamiento", "tipo": "tratamiento", "genero": "tomador_genero"},
+    "tomador": {"etiqueta": "Tomador", "tipo": "persona", "genero": "tomador_genero"},
+    "dni": {"etiqueta": "DNI", "tipo": "nif", "clase": "dni"},
+    "direccion": {"etiqueta": "Dirección del riesgo", "tipo": "direccion"},
+    "producto": {
+      "etiqueta": "Producto",
+      "tipo": "opcion",
+      "valores": ["Básico", "Plus", "Premium"],
+      "pesos": [5, 3, 2]
+    },
+    "capital_centimos": {
+      "etiqueta": "Capital asegurado",
+      "tipo": "entero",
+      "min": 3000000,
+      "max": 50000000,
+      "por": "producto",
+      "rangos": {
+        "Básico": {"min": 3000000, "max": 10000000},
+        "Plus": {"min": 10000000, "max": 25000000},
+        "Premium": {"min": 25000000, "max": 50000000}
+      },
+      "moneda": true
+    },
+    "prima_neta_centimos": {
+      "etiqueta": "Prima neta anual",
+      "tipo": "entero",
+      "min": 9000,
+      "max": 150000,
+      "distribucion": {"tipo": "lognormal", "mediana": 28000, "sigma": 0.5},
+      "moneda": true
+    },
+    "impuestos_pct": {"etiqueta": "Impuestos (%)", "tipo": "constante", "valor": 8},
+    "impuestos_centimos": {
+      "etiqueta": "Impuestos",
+      "tipo": "porcentaje",
+      "base": "prima_neta_centimos",
+      "tasa": "impuestos_pct",
+      "moneda": true
+    },
+    "prima_total_centimos": {
+      "etiqueta": "Prima total",
+      "tipo": "suma",
+      "campos": ["prima_neta_centimos", "impuestos_centimos"],
+      "moneda": true
+    },
+    "prima_total_letras": {"etiqueta": "Prima en letras", "tipo": "importe_letras", "base": "prima_total_centimos"},
+    "forma_pago": {
+      "etiqueta": "Forma de pago",
+      "tipo": "opcion",
+      "valores": ["Anual", "Semestral", "Trimestral", "Mensual"],
+      "pesos": [4, 2, 2, 2]
+    },
+    "fecha_efecto": {"etiqueta": "Fecha de efecto", "tipo": "fecha", "desde": "2025-01-01", "hasta": "2025-12-31"},
+    "fecha_vencimiento": {"etiqueta": "Vencimiento", "tipo": "meses_despues", "base": "fecha_efecto", "meses": 12},
+    "fecha_efecto_texto": {"etiqueta": "Efecto (texto)", "tipo": "fecha_larga", "base": "fecha_efecto"},
+    "estado": {
+      "etiqueta": "Estado",
+      "tipo": "opcion",
+      "valores": ["En vigor", "Pendiente de pago", "Anulada"],
+      "pesos": [85, 10, 5]
+    }
+  },
+  "reglas": [
+    "fecha_vencimiento > fecha_efecto",
+    "prima_total_centimos > prima_neta_centimos",
+    "capital_centimos >= 3000000"
+  ]
+}

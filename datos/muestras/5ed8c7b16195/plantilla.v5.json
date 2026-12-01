@@ -1,0 +1,36 @@
+{
+  "muestra": "5ed8c7b16195",
+  "nombre": "foto-ticket.webp",
+  "version": 5,
+  "guardado": "2026-12-01T20:48:50",
+  "campos": [
+    {
+      "nombre": "total",
+      "tipo": "importe",
+      "pagina": 0,
+      "bbox": [
+        318.0,
+        423.0,
+        400.0,
+        442.0
+      ],
+      "original": "USD$29.01",
+      "formula": "",
+      "tam": 15.2
+    },
+    {
+      "nombre": "sub_total",
+      "tipo": "importe",
+      "pagina": 0,
+      "bbox": [
+        318.0,
+        380.0,
+        404.0,
+        399.0
+      ],
+      "original": "USDS25.23",
+      "formula": "",
+      "tam": 15.2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "muestra": "5ed8c7b16195",
+  "nombre": "foto-ticket.webp",
+  "version": 1,
+  "guardado": "2026-12-01T20:17:41",
+  "campos": [
+    {
+      "nombre": "rest",
+      "tipo": "empresa",
+      "pagina": 0,
+      "bbox": [
+        214.0,
+        59.0,
+        390.0,
+        82.0
+      ],
+      "original": "Main Street Restaurant",
+      "formula": "",
+      "tam": 18.4
+    }
+  ]
+}
